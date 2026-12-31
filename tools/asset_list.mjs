@@ -55,6 +55,22 @@ export const textures = {
 };
 
 /**
+ * Animated characters (Quaternius Ultimate Animated Character Pack, CC0).
+ * Converted glTF -> GLB with only the clips the bot state machine uses.
+ * `height` is measured at prepare time from the skinned mesh in the Idle pose,
+ * because the bind pose has raised arms and lies about the standing height.
+ */
+export const CHARACTERS_DIR = 'assets/Quaternius_UltimateAnimatedCharacters/glTF';
+export const characters = {
+  soldier_male: `${CHARACTERS_DIR}/Soldier_Male.gltf`,
+  soldier_female: `${CHARACTERS_DIR}/Soldier_Female.gltf`,
+  soldier_blue_male: `${CHARACTERS_DIR}/BlueSoldier_Male.gltf`,
+  soldier_blue_female: `${CHARACTERS_DIR}/BlueSoldier_Female.gltf`,
+};
+export const characterClips = ['Idle', 'Walk', 'Run', 'Death', 'Shoot_OneHanded', 'RecieveHit'];
+
+
+/**
  * Sound groups. `pattern` is matched against file names inside `dir`.
  * Player weapon uses the 7.62x39 set (AK), bots use 5.56 (M4/M16 family).
  * Reload and handling sounds only exist in the MP5 folder, so they are shared.

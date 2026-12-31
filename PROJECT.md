@@ -76,6 +76,7 @@
 | `URBAN\URBAN` | Building Parts, Buildings Prebuild (flat_square*, Hangar1), Bus stops, Cones & Barriers (Bollards/Concrete Barriers/Cones), Fences, Litter (Dumpsters/TrashCan/Trash), Pipes, Roads (Road type 1-4, Road sides, мосты/рампы/развязки), Traffic lights, Vents, Walls & Fences, textures (39 файлов) | 483 GLB + 483 FBX, GLB 41 МБ, средний 86 КБ, текстуры вшиты в GLB | файла лицензии НЕТ; автор не определён (FBX собран Blender 4.3, нейминг и стиль - как у Quaternius). Пользователь одобрил использование 2026-12-31, источник уточнит позже | основа карты `crossroad` | ИСПОЛЬЗУЕТСЯ |
 | `Ultimate Gun Pack - July 2019` | Quaternius. 55 моделей: AssaultRifle_1..5, AssaultRifle2_1..4, Bullpup_1..3, Pistol_1..6, Revolver_1..5, Shotgun_1..4/SawedOff/ShortStock, SniperRifle_1..6, SubmachineGun_1..5 + аксессуары (Scope, Silencer, Bayonet, Bipod, Flashlight, Grip, Stock, Tripod) | FBX средний 34 КБ, OBJ + MTL только с цветами (текстур нет) | CC0 1.0 (`License.txt`, Quaternius) | `weapon_rifle` (AK у игрока) и `weapon_smg` (MP5 у ботов), конвертируются в GLB конвейером | ИСПОЛЬЗУЕТСЯ |
 | `audio\audio\ogg` | 806 ogg, 22 набора: 1911, 300, 357, 45, 556, 762, 9mm, ak102, ak47, fal, g36c, Glock, HK416, m14, m16, M9, makarov, Mp5, MPX, UMP, ump45, USP. Слои fire_cl/mid/far, tail_cl/mid/far, mech, fire_dry, suppressed, ExteriorReflectionLayer, InteriorReverb, shell_drop по поверхностям | ogg, 15.5 МБ | файла лицензии НЕТ; нейминг характерен для выгрузки звуков из коммерческой игры. Пользователь одобрил использование 2026-12-31, для релиза подтвердить или заменить | выстрелы игрока (762) и ботов (556), перезарядка и гильзы | ИСПОЛЬЗУЕТСЯ |
+| `Quaternius_UltimateAnimatedCharacters\glTF` | Quaternius Ultimate Animated Character Pack, скачан пользователем 2026-12-31 вручную с Google Drive. 52 персонажа; взяты Soldier_Male/Female и BlueSoldier_Male/Female | glTF с вшитыми буферами, по 1.6-2.3 МБ; конвертированы конвейером в GLB по 0.75-0.95 МБ, 2994-7066 треугольников, 6 клипов: Idle, Walk, Run, Death, Shoot_OneHanded, RecieveHit | CC0 1.0 (Quaternius) | тела ботов вместо капсул-заглушек | ИСПОЛЬЗУЕТСЯ с 2026-12-31 |
 | `Classic Weapons Pack v1.7` | Stein Games. 15 стволов: 1911, 45-70, AK47, AKM, Bizon, Bullpup, Deagle, M14, M700, Mac10, MP5, MP7, Tec9, Vector + Bullet | `SKM_*.fbx` + PBR-текстуры 2K-4K (albedo до 8 МБ, N/R/M/AO/RMAO), на AK47 около 35 МБ | CC0 1.0 (`license.txt`, Stein Games) | узнаваемые стволы с текстурами под Cross Fire | ЗАПЛАНИРОВАН на этап 2: нужен даунскейл текстур до 1024/512 и конвертация FBX -> GLB |
 
 Удалено 2026-12-31 по прямому запросу пользователя («удали все ненужные ассеты, которые не используешь и не планируешь»). Освобождено около 966 МБ. Всё удаляемое при необходимости скачивается заново с исходных сайтов:
@@ -93,7 +94,7 @@
 
 ## 5. Пробелы в ассетах (что придётся добыть)
 
-1. Анимированные персонажи-солдаты для ботов (idle / walk / run / death). РЕШЕНО 2026-12-31: берём Quaternius Ultimate Animated Character Pack (CC0, 52 модели, нужны Soldier_Male/Soldier_Female или BlueSoldier_*). Загрузка ручная пользователем, скриптовая отдача Google Drive сейчас закрыта квотой. Целевая папка: `assets\Quaternius_UltimateAnimatedCharacters\`.
+1. Анимированные персонажи-солдаты для ботов (idle / walk / run / death). ЗАКРЫТО 2026-12-31: пак Quaternius Ultimate Animated Character Pack скачан пользователем и подключён (`src/bots/soldier_view.ts`). Измеренные факты о моделях: смотрят в **+Z** (проверено проигрыванием клипа Shoot_OneHanded в Node - правая рука вытянута по +Z), рост в позе Idle 3.16-3.24 единицы (bind-pose с поднятыми руками врёт на ~30%, поэтому высота меряется по скиннутым вершинам через `applyBoneTransform`), пропорции чиби (крупная голова), костей 23, кисть - `FistR` (имена костей санитизируются GLTFLoader: точка из имени исчезает). Нормализованы к росту 1.8 м; `BOT_CONFIG.eyeHeight` снижен до 1.5 под центр черепа.
 2. FP-руки с анимациями удержания и перезарядки винтовки/пистолета. `psx-...` не покрывает, `RetroWeaponsPack` неконвертируем. На этапе 1 обходимся viewmodel оружия без рук.
 3. Небо (skybox / HDRI). На этапе 1 - процедурное небо (градиент/Sky из three.js), загрузок не требует.
 4. Звуки: шаги, перезарядка (частично есть `*_mech_*`, `*_fire_dry_*`), попадания по телу и броне, хитмаркер, смерть, UI-клики. На этапе 1 используем `mech`/`dry` из `audio` для перезарядки, остальное - позже.
@@ -184,6 +185,7 @@ src/
   - Проверено автоматически: `tsc --noEmit` чисто, 59/59 тестов Vitest, production-сборка 734 КБ (190 КБ gzip), preview-сервер отдаёт index/бандл/GLB/OGG/текстуры по base-пути `/shooter-game/` (коды 200).
   - НЕ проверено (нужен браузер): сам рендер, ощущение от управления, вид карты, баланс ботов.
 - Этап 2 (дальше, не начинать без согласия): анимации ботов и FP-рук, перезарядка, отдача, несколько стволов, навигация ботов по карте, эффект попаданий, мини-карта, меню.
+- Этап 2, шаг 2.1 (ВЫПОЛНЕН 2026-12-31 сразу после доставки пака с солдатами): тела ботов заменены капсул на анимированных солдат Quaternius - клипы Idle/Walk/Run по скорости, Death по состоянию, Shoot_OneHanded по счётчику выстрелов; автомат в кисти `FistR`, поворот крепления откалиброван по позе стрельбы, а не подобран на глаз. `bot_view.ts` удалён. Ждёт ручного теста; остальные пункты этапа 2 - следующими шагами после согласия.
 - Этап 3+: раунды/респауны, гранаты, боты-команды, производительность (инстансинг, LOD), затем онлайн.
 
 ## 8. Соглашения
@@ -225,6 +227,10 @@ src/
 - 2026-12-31: ОРУЖИЕ НА УРОВНЕ ГОЛОВЫ из первого ручного теста. Причина - viewmodel центрировал модель по bounding box, а у АК магазин тянет центр бокса вниз, поэтому ось ствола оказывалась почти на линии прицела. Теперь `computeBoreAxis()` считает центроид вершин передней четверти модели (ствол и мушка) и ставит на целевой офсет ОСЬ СТВОЛА, а не центр бокса; офсет цели - 24 см ниже глаза и 20 см правее. Покрыто юнит-тестом на синтетической винтовке.
 - 2026-12-31: ЧИСТКА АССЕТОВ по прямому запросу пользователя. Удалены `RetroWeaponsPack`, `Downtown City MegaKit[Standard]`, `all_fences`, `psx-first-person-arms-free-game-assets`, `Low Poly Characters`, `BlockoutAssets` - около 966 МБ; ни один не использовался и не запланирован. Оставлены `URBAN`, `Ultimate Gun Pack`, `audio` (используются) и `Classic Weapons Pack` (CC0, запланирован на этап 2 как источник узнаваемых стволов с текстурами). После чистки prepare_assets, 67/67 тестов и сборка зелёные.
 - 2026-12-31: второй ручной тест пользователя - «все работает». Этап 1 принят, переход к этапу 2 возможен после согласия пользователя.
+- 2026-12-31: пак с солдатами доставлен пользователем вручную (Google Drive отдал файлы в браузере): `assets\Quaternius_UltimateAnimatedCharacters\glTF`, 52 файла. Конвейер (`characters` в asset_list.mjs) конвертирует Soldier_Male/Female и BlueSoldier_Male/Female в GLB, оставляя 6 клипов из 17; рост и бокс меряются по скиннутым вершинам в позе Idle.
+- 2026-12-31: измерено пробами в Node - персонажи Quaternius смотрят в **+Z** (рука в Shoot_OneHanded вытянута по +Z), bind-pose с поднятыми руками завышает bbox на ~30%, имена костей санитизируются GLTFLoader (`Fist.R` -> `FistR`). Отсюда: поворот тела `yaw + PI`, масштаб по измеренной высоте, поиск костей по санитизированным именам.
+- 2026-12-31: `SkinnedMesh.computeBoundingBox()` в three 0.188 НЕ учитывает позу (возвращает bind-pose), а `boneTransform` переименован в `applyBoneTransform`. Любые замеры анимированных моделей - только через `applyBoneTransform` по вершинам.
+- 2026-12-31: этап 2 шаг 2.1 готов (солдаты вместо капсул). 71 тест, сборка 750 КБ (195 КБ gzip), preview отдаёт soldier_male.glb с content-type model/gltf-binary.
 
 ## 11. Как запускать и что проверять
 
@@ -235,7 +241,7 @@ src/
 | `npm run dev` | dev-сервер Vite, открывать `http://localhost:5173/shooter-game/` |
 | `npm run build` | typecheck + production-сборка в `dist/` |
 | `npm run preview` | раздача собранного `dist/` (проверка перед деплоем) |
-| `npm test` | 67 unit-тестов (урон, ray-capsule, оружие, навграф, раскладка карты, hitscan, ось ствола, пути манифеста) |
+| `npm test` | 71 unit-тест (урон, ray-capsule, оружие, навграф, раскладка карты, hitscan, ось ствола, пути манифеста, выбор клипа ходьбы) |
 | `npm run typecheck` | только `tsc --noEmit` |
 | `npm run assets:prepare` | пересобрать `public/assets/` и `src/assets/manifest.json` из `assets/` |
 

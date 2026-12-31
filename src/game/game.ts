@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import manifestJson from '../assets/manifest.json';
 import { SoundBank } from '../audio/sound.js';
 import { Bot, type BotContext, type BotEvent } from '../bots/bot.js';
-import { BotView } from '../bots/bot_view.js';
+import { loadBotWeapon, loadSoldierTemplate, SoldierView } from '../bots/soldier_view.js';
 import type { Combatant } from '../combat/combatant.js';
 import { resolveShot, type ShotResult } from '../combat/hitscan.js';
 import { lookDirection, rightVector } from '../core/angles.js';
@@ -40,7 +40,7 @@ export class Game {
   private readonly player = new Player();
   private readonly weapon: WeaponState = createWeapon(RIFLE);
   private readonly bots: Bot[] = [];
-  private readonly botViews: BotView[] = [];
+  private readonly botViews: SoldierView[] = [];
   private readonly sound = new SoundBank();
   private readonly hud = new Hud();
   private readonly clock = new FixedTimestepClock(STEP);
@@ -87,11 +87,18 @@ export class Game {
     this.player.placeAt(playerSpawn, 0);
 
     const smgEntry = this.manifest.models[SMG.model];
-    const template = await BotView.loadWeaponTemplate(
-      smgEntry.file,
-      assetUrl,
-      0.75,
-      smgEntry.bounds?.size[0] ?? 1,
+    const botWeapon = await loadBotWeapon(smgEntry, assetUrl);
+    const variantIds = [
+      'soldier_male',
+      'soldier_blue_male',
+      'soldier_female',
+      'soldier_blue_female',
+    ].filter((id) => this.manifest.models[id]);
+    if (variantIds.length === 0) {
+      throw new Error('no soldier models in the manifest; run npm run assets:prepare');
+    }
+    const templates = await Promise.all(
+      variantIds.map((id) => loadSoldierTemplate(this.manifest.models[id], assetUrl)),
     );
 
     for (let index = 0; index < BOT_COUNT; index += 1) {
@@ -99,7 +106,7 @@ export class Game {
       const bot = new Bot(index + 1);
       // Bots start at the north end facing the player spawns, so yaw = PI (towards +Z).
       bot.placeAt(spawn, Math.PI);
-      const view = new BotView(template, 0x8f4436, 0xc2a68c);
+      const view = new SoldierView(templates[index % templates.length], botWeapon);
       this.bots.push(bot);
       this.botViews.push(view);
       this.render.scene.add(view.group);

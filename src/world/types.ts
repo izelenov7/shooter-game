@@ -13,6 +13,10 @@ export interface ManifestModel {
   bounds: ModelBounds | null;
   /** Triangle count of the whole model, used for budget checks. */
   triangles?: number;
+  /** Standing height in model units, measured from the Idle pose (characters only). */
+  height?: number;
+  /** Animation clip names kept in the file (characters only). */
+  animations?: string[];
 }
 
 export interface AssetManifest {

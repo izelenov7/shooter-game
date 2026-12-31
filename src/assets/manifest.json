@@ -782,6 +782,150 @@
         ]
       },
       "triangles": 1164
+    },
+    "soldier_male": {
+      "file": "models/soldier_male.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -0.641,
+          -0.02,
+          -0.575
+        ],
+        "max": [
+          0.643,
+          3.219,
+          0.578
+        ],
+        "size": [
+          1.284,
+          3.239,
+          1.153
+        ],
+        "center": [
+          0.001,
+          1.6,
+          0.002
+        ]
+      },
+      "triangles": 2994,
+      "height": 3.239,
+      "animations": [
+        "Death",
+        "Idle",
+        "RecieveHit",
+        "Run",
+        "Shoot_OneHanded",
+        "Walk"
+      ]
+    },
+    "soldier_female": {
+      "file": "models/soldier_female.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -0.641,
+          -0.02,
+          -0.741
+        ],
+        "max": [
+          0.643,
+          3.146,
+          0.678
+        ],
+        "size": [
+          1.284,
+          3.165,
+          1.419
+        ],
+        "center": [
+          0.001,
+          1.563,
+          -0.032
+        ]
+      },
+      "triangles": 7066,
+      "height": 3.165,
+      "animations": [
+        "Death",
+        "Idle",
+        "RecieveHit",
+        "Run",
+        "Shoot_OneHanded",
+        "Walk"
+      ]
+    },
+    "soldier_blue_male": {
+      "file": "models/soldier_blue_male.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -0.641,
+          -0.02,
+          -0.575
+        ],
+        "max": [
+          0.643,
+          3.219,
+          0.578
+        ],
+        "size": [
+          1.284,
+          3.239,
+          1.153
+        ],
+        "center": [
+          0.001,
+          1.6,
+          0.002
+        ]
+      },
+      "triangles": 2994,
+      "height": 3.239,
+      "animations": [
+        "Death",
+        "Idle",
+        "RecieveHit",
+        "Run",
+        "Shoot_OneHanded",
+        "Walk"
+      ]
+    },
+    "soldier_blue_female": {
+      "file": "models/soldier_blue_female.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -0.686,
+          -0.02,
+          -0.75
+        ],
+        "max": [
+          0.747,
+          3.147,
+          0.73
+        ],
+        "size": [
+          1.432,
+          3.167,
+          1.481
+        ],
+        "center": [
+          0.031,
+          1.564,
+          -0.01
+        ]
+      },
+      "triangles": 7066,
+      "height": 3.167,
+      "animations": [
+        "Death",
+        "Idle",
+        "RecieveHit",
+        "Run",
+        "Shoot_OneHanded",
+        "Walk"
+      ]
     }
   },
   "textures": {
@@ -882,5 +1026,5 @@
       "audio/dry_fire/mp5_dryfire_03.ogg"
     ]
   },
-  "generatedAt": "2026-12-31T13:36:05.450Z"
+  "generatedAt": "2026-12-31T13:49:33.837Z"
 }

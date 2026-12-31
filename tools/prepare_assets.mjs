@@ -12,17 +12,31 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import * as THREE from 'three';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 
-import { audioGroups, models, objModels, textures } from './asset_list.mjs';
+import { audioGroups, characterClips, characters, models, objModels, textures } from './asset_list.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_MODELS = join(ROOT, 'public', 'assets', 'models');
 const OUT_TEXTURES = join(ROOT, 'public', 'assets', 'textures');
 const OUT_AUDIO = join(ROOT, 'public', 'assets', 'audio');
 const MANIFEST = join(ROOT, 'src', 'assets', 'manifest.json');
+
+// GLTFLoader reports progress with a DOM class Node does not provide.
+if (typeof globalThis.ProgressEvent === 'undefined') {
+  globalThis.ProgressEvent = class ProgressEvent {
+    constructor(type, init = {}) {
+      this.type = type;
+      this.lengthComputable = Boolean(init.lengthComputable);
+      this.loaded = init.loaded ?? 0;
+      this.total = init.total ?? 0;
+    }
+  };
+}
 
 // GLTFExporter assembles the GLB through FileReader, which Node does not expose.
 // The exporter assigns onloadend *after* calling readAsArrayBuffer, so the shim must
@@ -202,6 +216,79 @@ async function convertObjToGlb(objPath, mtlPath, outPath) {
   writeFileSync(outPath, Buffer.from(buffer));
 }
 
+/**
+ * Converts an animated character glTF to GLB, keeping only the clips the bot FSM uses.
+ *
+ * The standing height is measured from the skinned mesh in the Idle pose: the authored
+ * bind pose has raised arms, so its bounding box overstates the height by about 30%.
+ */
+async function convertCharacter(srcPath, outPath) {
+  const text = readFileSync(srcPath, 'utf8');
+  const gltf = await new Promise((done, fail) => new GLTFLoader().parse(text, '', done, fail));
+  const scene = gltf.scene;
+  scene.updateMatrixWorld(true);
+
+  const rest = [];
+  scene.traverse((object) => {
+    if (object.isBone) {
+      rest.push({
+        bone: object,
+        position: object.position.clone(),
+        quaternion: object.quaternion.clone(),
+        scale: object.scale.clone(),
+      });
+    }
+  });
+
+  const clips = gltf.animations.filter((clip) => characterClips.includes(clip.name));
+  const missing = characterClips.filter((name) => !clips.some((clip) => clip.name === name));
+  if (missing.length > 0) throw new Error(`clips missing: ${missing.join(', ')}`);
+
+  const mixer = new THREE.AnimationMixer(scene);
+  mixer.clipAction(THREE.AnimationClip.findByName(clips, 'Idle')).play();
+  mixer.setTime(0.5);
+  scene.updateMatrixWorld(true);
+
+  const box = new THREE.Box3();
+  const vertex = new THREE.Vector3();
+  scene.traverse((object) => {
+    if (!object.isSkinnedMesh) return;
+    const position = object.geometry.getAttribute('position');
+    for (let i = 0; i < position.count; i += 1) {
+      vertex.fromBufferAttribute(position, i);
+      object.applyBoneTransform(i, vertex);
+      box.expandByPoint(vertex);
+    }
+  });
+
+  // Export from the authored rest pose, not from the sampled Idle pose.
+  for (const entry of rest) {
+    entry.bone.position.copy(entry.position);
+    entry.bone.quaternion.copy(entry.quaternion);
+    entry.bone.scale.copy(entry.scale);
+  }
+  scene.updateMatrixWorld(true);
+
+  const exported = await new Promise((done, fail) => {
+    new GLTFExporter().parse(scene, done, fail, { binary: true, animations: clips });
+  });
+  writeFileSync(outPath, Buffer.from(exported));
+
+  const round = (v) => Math.round(v * 1000) / 1000;
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  return {
+    height: round(size.y),
+    animations: clips.map((clip) => clip.name),
+    bounds: {
+      min: box.min.toArray().map(round),
+      max: box.max.toArray().map(round),
+      size: size.toArray().map(round),
+      center: center.toArray().map(round),
+    },
+  };
+}
+
 function copyAsset(srcRel, destAbs, label) {
   const src = p(srcRel);
   if (!existsSync(src)) {
@@ -255,6 +342,25 @@ async function main() {
       copyAsset(src.obj, join(OUT_MODELS, `${id}.obj`), id);
       copyAsset(src.mtl, join(OUT_MODELS, `${id}.mtl`), id);
       manifest.models[id] = { file: `models/${id}.obj`, format: 'obj', mtl: `models/${id}.mtl`, bounds: null };
+    }
+  }
+
+  for (const [id, srcRel] of Object.entries(characters)) {
+    const dest = join(OUT_MODELS, `${id}.glb`);
+    try {
+      const info = await convertCharacter(p(srcRel), dest);
+      const described = describeFile(dest);
+      manifest.models[id] = {
+        file: `models/${id}.glb`,
+        format: 'glb',
+        bounds: info.bounds,
+        triangles: described.triangles,
+        height: info.height,
+        animations: info.animations,
+      };
+      console.log(`char   ${id.padEnd(22)} height=${info.height} tris=${described.triangles} clips=${info.animations.join(',')}`);
+    } catch (err) {
+      errors.push(`${id}: character conversion failed: ${err.message}`);
     }
   }
 

@@ -38,7 +38,9 @@ export interface BotConfig {
 export const BOT_CONFIG: BotConfig = {
   radius: 0.4,
   height: 1.8,
-  eyeHeight: 1.62,
+  // The Quaternius soldiers are chibi-proportioned: the skull centre sits at about 1.5 m
+  // once normalised to 1.8 m, so aim and line of sight use that instead of a human 1.62.
+  eyeHeight: 1.5,
   walkSpeed: 2.6,
   runSpeed: 4.6,
   turnSpeed: 5.5,
@@ -95,6 +97,12 @@ export class Bot implements Combatant {
   health: number;
   alive = true;
   kills = 0;
+  /** Horizontal speed in m/s, read by the animated view to pick a locomotion clip. */
+  speed = 0;
+  /** Monotonic shot counter, read by the animated view to trigger the shoot clip. */
+  shotsFired = 0;
+  readonly walkSpeed: number;
+  readonly runSpeed: number;
 
   private path: number[] = [];
   private pathIndex = 0;
@@ -117,6 +125,8 @@ export class Bot implements Combatant {
     this.health = config.maxHealth;
     this.weapon = createWeapon(def);
     this.capsule.radius = config.radius;
+    this.walkSpeed = config.walkSpeed;
+    this.runSpeed = config.runSpeed;
   }
 
   applyDamage(amount: number, _zone: HitZone, _attacker: Combatant | null): void {
@@ -300,6 +310,7 @@ export class Bot implements Combatant {
       origin: botEye.clone(),
       direction: lookDirection(yaw, pitch, new THREE.Vector3()),
     });
+    this.shotsFired += 1;
   }
 
   private updatePatrol(dt: number, ctx: BotContext): void {
@@ -354,6 +365,7 @@ export class Bot implements Combatant {
       this.position.y = collider.floorY;
       this.velocity.y = 0;
     }
+    this.speed = Math.hypot(this.velocity.x, this.velocity.z);
   }
 
   /**
