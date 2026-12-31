@@ -1,0 +1,886 @@
+{
+  "models": {
+    "road_straight": {
+      "file": "models/road_straight.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -8,
+          0,
+          -4
+        ],
+        "max": [
+          8,
+          0.32,
+          12
+        ],
+        "size": [
+          16,
+          0.32,
+          16
+        ],
+        "center": [
+          0,
+          0.16,
+          4
+        ]
+      },
+      "triangles": 80
+    },
+    "road_corner": {
+      "file": "models/road_corner.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -8,
+          0,
+          -58
+        ],
+        "max": [
+          8,
+          0.32,
+          -42
+        ],
+        "size": [
+          16,
+          0.32,
+          16
+        ],
+        "center": [
+          0,
+          0.16,
+          -50
+        ]
+      },
+      "triangles": 136
+    },
+    "road_junction": {
+      "file": "models/road_junction.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -8,
+          0,
+          -22
+        ],
+        "max": [
+          8,
+          0.32,
+          -6
+        ],
+        "size": [
+          16,
+          0.32,
+          16
+        ],
+        "center": [
+          0,
+          0.16,
+          -14
+        ]
+      },
+      "triangles": 128
+    },
+    "road_tjunction": {
+      "file": "models/road_tjunction.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -8,
+          0,
+          -40
+        ],
+        "max": [
+          8,
+          0.32,
+          -24
+        ],
+        "size": [
+          16,
+          0.32,
+          16
+        ],
+        "center": [
+          0,
+          0.16,
+          -32
+        ]
+      },
+      "triangles": 132
+    },
+    "sidewalk_full": {
+      "file": "models/sidewalk_full.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          9,
+          0,
+          14
+        ],
+        "max": [
+          12,
+          0.32,
+          30
+        ],
+        "size": [
+          3,
+          0.32,
+          16
+        ],
+        "center": [
+          10.5,
+          0.16,
+          22
+        ]
+      },
+      "triangles": 12
+    },
+    "sidewalk_corner": {
+      "file": "models/sidewalk_corner.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          9,
+          0,
+          -4
+        ],
+        "max": [
+          12,
+          0.32,
+          -1
+        ],
+        "size": [
+          3,
+          0.32,
+          3
+        ],
+        "center": [
+          10.5,
+          0.16,
+          -2.5
+        ]
+      },
+      "triangles": 8
+    },
+    "bldg_square_brick": {
+      "file": "models/bldg_square_brick.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          24,
+          0,
+          -71
+        ],
+        "max": [
+          41,
+          17,
+          -54
+        ],
+        "size": [
+          17,
+          17,
+          17
+        ],
+        "center": [
+          32.5,
+          8.5,
+          -62.5
+        ]
+      },
+      "triangles": 1138
+    },
+    "bldg_square_brick_alt": {
+      "file": "models/bldg_square_brick_alt.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          24,
+          0,
+          -92.955
+        ],
+        "max": [
+          41,
+          17,
+          -75.955
+        ],
+        "size": [
+          17,
+          17,
+          17
+        ],
+        "center": [
+          32.5,
+          8.5,
+          -84.455
+        ]
+      },
+      "triangles": 1138
+    },
+    "bldg_square_concrete": {
+      "file": "models/bldg_square_concrete.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          24,
+          20,
+          -71
+        ],
+        "max": [
+          41,
+          37,
+          -54
+        ],
+        "size": [
+          17,
+          17,
+          17
+        ],
+        "center": [
+          32.5,
+          28.5,
+          -62.5
+        ]
+      },
+      "triangles": 1164
+    },
+    "bldg_lshape": {
+      "file": "models/bldg_lshape.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          24,
+          1,
+          -126
+        ],
+        "max": [
+          45,
+          18,
+          -99
+        ],
+        "size": [
+          21,
+          17,
+          27
+        ],
+        "center": [
+          34.5,
+          9.5,
+          -112.5
+        ]
+      },
+      "triangles": 1708
+    },
+    "bldg_hangar": {
+      "file": "models/bldg_hangar.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          10,
+          -0.005,
+          -38
+        ],
+        "max": [
+          21.569,
+          5.295,
+          -30
+        ],
+        "size": [
+          11.569,
+          5.3,
+          8
+        ],
+        "center": [
+          15.785,
+          2.645,
+          -34
+        ]
+      },
+      "triangles": 338
+    },
+    "wall_brick_4m": {
+      "file": "models/wall_brick_4m.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          -0.151
+        ],
+        "max": [
+          4,
+          2.081,
+          0.149
+        ],
+        "size": [
+          4,
+          2.081,
+          0.3
+        ],
+        "center": [
+          2,
+          1.041,
+          -0.001
+        ]
+      },
+      "triangles": 44
+    },
+    "wall_brick_2m": {
+      "file": "models/wall_brick_2m.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          -0.151
+        ],
+        "max": [
+          2,
+          2.081,
+          0.149
+        ],
+        "size": [
+          2,
+          2.081,
+          0.3
+        ],
+        "center": [
+          1,
+          1.041,
+          -0.001
+        ]
+      },
+      "triangles": 44
+    },
+    "wall_brick_corner": {
+      "file": "models/wall_brick_corner.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -0.151,
+          0,
+          -1
+        ],
+        "max": [
+          1,
+          2.081,
+          0.149
+        ],
+        "size": [
+          1.151,
+          2.081,
+          1.149
+        ],
+        "center": [
+          0.424,
+          1.041,
+          -0.426
+        ]
+      },
+      "triangles": 56
+    },
+    "wall_brick_pole": {
+      "file": "models/wall_brick_pole.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -0.24,
+          0,
+          -0.24
+        ],
+        "max": [
+          0.24,
+          2.2,
+          0.24
+        ],
+        "size": [
+          0.48,
+          2.2,
+          0.48
+        ],
+        "center": [
+          0,
+          1.1,
+          0
+        ]
+      },
+      "triangles": 36
+    },
+    "fence_metal": {
+      "file": "models/fence_metal.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -1.347,
+          -0.123,
+          -0.029
+        ],
+        "max": [
+          1.348,
+          1.544,
+          0.011
+        ],
+        "size": [
+          2.696,
+          1.667,
+          0.04
+        ],
+        "center": [
+          0.001,
+          0.71,
+          -0.009
+        ]
+      },
+      "triangles": 46
+    },
+    "fence_metal_gate": {
+      "file": "models/fence_metal_gate.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -0.576,
+          -0.124,
+          -0.022
+        ],
+        "max": [
+          0.614,
+          1.544,
+          0.018
+        ],
+        "size": [
+          1.189,
+          1.667,
+          0.04
+        ],
+        "center": [
+          0.019,
+          0.71,
+          -0.002
+        ]
+      },
+      "triangles": 56
+    },
+    "prop_barrier": {
+      "file": "models/prop_barrier.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -1.24,
+          0,
+          -0.407
+        ],
+        "max": [
+          1.24,
+          1.136,
+          0.407
+        ],
+        "size": [
+          2.479,
+          1.136,
+          0.814
+        ],
+        "center": [
+          0,
+          0.568,
+          0
+        ]
+      },
+      "triangles": 44
+    },
+    "prop_barrier_dirty": {
+      "file": "models/prop_barrier_dirty.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -1.24,
+          0,
+          -0.407
+        ],
+        "max": [
+          1.24,
+          1.136,
+          0.407
+        ],
+        "size": [
+          2.479,
+          1.136,
+          0.814
+        ],
+        "center": [
+          0,
+          0.568,
+          0
+        ]
+      },
+      "triangles": 44
+    },
+    "prop_bollard": {
+      "file": "models/prop_bollard.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          0.286,
+          0,
+          -0.214
+        ],
+        "max": [
+          0.714,
+          1.297,
+          0.214
+        ],
+        "size": [
+          0.429,
+          1.297,
+          0.429
+        ],
+        "center": [
+          0.5,
+          0.648,
+          0
+        ]
+      },
+      "triangles": 226
+    },
+    "prop_cone": {
+      "file": "models/prop_cone.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -0.315,
+          0,
+          -0.364
+        ],
+        "max": [
+          0.315,
+          0.761,
+          0.364
+        ],
+        "size": [
+          0.63,
+          0.761,
+          0.728
+        ],
+        "center": [
+          0,
+          0.38,
+          0
+        ]
+      },
+      "triangles": 68
+    },
+    "prop_dumpster": {
+      "file": "models/prop_dumpster.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          17.972,
+          0,
+          -13.839
+        ],
+        "max": [
+          20.028,
+          1.964,
+          -10.161
+        ],
+        "size": [
+          2.057,
+          1.964,
+          3.677
+        ],
+        "center": [
+          19,
+          0.982,
+          -12
+        ]
+      },
+      "triangles": 224
+    },
+    "prop_dumpster_blue": {
+      "file": "models/prop_dumpster_blue.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          17.972,
+          0,
+          1.161
+        ],
+        "max": [
+          20.028,
+          1.964,
+          4.839
+        ],
+        "size": [
+          2.057,
+          1.964,
+          3.677
+        ],
+        "center": [
+          19,
+          0.982,
+          3
+        ]
+      },
+      "triangles": 224
+    },
+    "prop_dumpster_red": {
+      "file": "models/prop_dumpster_red.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          17.972,
+          0,
+          18.161
+        ],
+        "max": [
+          20.028,
+          1.964,
+          21.839
+        ],
+        "size": [
+          2.057,
+          1.964,
+          3.677
+        ],
+        "center": [
+          19,
+          0.982,
+          20
+        ]
+      },
+      "triangles": 224
+    },
+    "prop_trashcan": {
+      "file": "models/prop_trashcan.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          24.555,
+          -0.029,
+          -20.39
+        ],
+        "max": [
+          25.461,
+          1.32,
+          -19.61
+        ],
+        "size": [
+          0.906,
+          1.349,
+          0.779
+        ],
+        "center": [
+          25.008,
+          0.645,
+          -20
+        ]
+      },
+      "triangles": 484
+    },
+    "prop_trashbag": {
+      "file": "models/prop_trashbag.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          12.572,
+          0,
+          -6.393
+        ],
+        "max": [
+          13.428,
+          1.042,
+          -5.619
+        ],
+        "size": [
+          0.855,
+          1.042,
+          0.774
+        ],
+        "center": [
+          13,
+          0.521,
+          -6.006
+        ]
+      },
+      "triangles": 106
+    },
+    "prop_busstop": {
+      "file": "models/prop_busstop.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          32.87,
+          0,
+          25.87
+        ],
+        "max": [
+          35.13,
+          3.067,
+          30.13
+        ],
+        "size": [
+          2.261,
+          3.067,
+          4.261
+        ],
+        "center": [
+          34,
+          1.533,
+          28
+        ]
+      },
+      "triangles": 108
+    },
+    "weapon_rifle": {
+      "file": "models/weapon_rifle.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -0.188,
+          -0.438,
+          -0.098
+        ],
+        "max": [
+          2.917,
+          0.822,
+          0.098
+        ],
+        "size": [
+          3.105,
+          1.26,
+          0.196
+        ],
+        "center": [
+          1.364,
+          0.192,
+          0
+        ]
+      },
+      "triangles": 1256
+    },
+    "weapon_smg": {
+      "file": "models/weapon_smg.glb",
+      "format": "glb",
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.751,
+          -0.159
+        ],
+        "max": [
+          2.271,
+          0.958,
+          0.159
+        ],
+        "size": [
+          2.771,
+          1.709,
+          0.319
+        ],
+        "center": [
+          0.886,
+          0.103,
+          0
+        ]
+      },
+      "triangles": 1164
+    }
+  },
+  "textures": {
+    "ground_concrete": "textures/concrete_bare.jpg",
+    "ground_sidewalk": "textures/sidewalk.jpg",
+    "ground_asphalt": "textures/road2.png"
+  },
+  "audio": {
+    "rifle_fire_close": [
+      "audio/rifle_fire_close/762_Ext_Close-001.ogg",
+      "audio/rifle_fire_close/762_Ext_Close-002.ogg",
+      "audio/rifle_fire_close/762_Ext_Close-003.ogg",
+      "audio/rifle_fire_close/762_Ext_Close-004.ogg",
+      "audio/rifle_fire_close/762_Ext_Close-005.ogg",
+      "audio/rifle_fire_close/762_Ext_Close-006.ogg",
+      "audio/rifle_fire_close/762_Ext_Close-007.ogg",
+      "audio/rifle_fire_close/762_Ext_Close-008.ogg"
+    ],
+    "rifle_fire_mid": [
+      "audio/rifle_fire_mid/762_Ext_Med-001.ogg",
+      "audio/rifle_fire_mid/762_Ext_Med-002.ogg",
+      "audio/rifle_fire_mid/762_Ext_Med-003.ogg",
+      "audio/rifle_fire_mid/762_Ext_Med-004.ogg",
+      "audio/rifle_fire_mid/762_Ext_Med-005.ogg",
+      "audio/rifle_fire_mid/762_Ext_Med-006.ogg",
+      "audio/rifle_fire_mid/762_Ext_Med-007.ogg",
+      "audio/rifle_fire_mid/762_Ext_Med-008.ogg"
+    ],
+    "rifle_fire_far": [
+      "audio/rifle_fire_far/762_Ext_Far-001.ogg",
+      "audio/rifle_fire_far/762_Ext_Far-002.ogg",
+      "audio/rifle_fire_far/762_Ext_Far-003.ogg",
+      "audio/rifle_fire_far/762_Ext_Far-004.ogg",
+      "audio/rifle_fire_far/762_Ext_Far-005.ogg",
+      "audio/rifle_fire_far/762_Ext_Far-006.ogg",
+      "audio/rifle_fire_far/762_Ext_Far-007.ogg",
+      "audio/rifle_fire_far/762_Ext_Far-008.ogg"
+    ],
+    "rifle_shell_drop": [
+      "audio/rifle_shell_drop/762Concrete_shell_drop01.ogg",
+      "audio/rifle_shell_drop/762Concrete_shell_drop02.ogg",
+      "audio/rifle_shell_drop/762Concrete_shell_drop03.ogg",
+      "audio/rifle_shell_drop/762Concrete_shell_drop04.ogg",
+      "audio/rifle_shell_drop/762Concrete_shell_drop05.ogg"
+    ],
+    "smg_fire_close": [
+      "audio/smg_fire_close/556_Ext_Close-001.ogg",
+      "audio/smg_fire_close/556_Ext_Close-002.ogg",
+      "audio/smg_fire_close/556_Ext_Close-003.ogg",
+      "audio/smg_fire_close/556_Ext_Close-004.ogg",
+      "audio/smg_fire_close/556_Ext_Close-005.ogg",
+      "audio/smg_fire_close/556_Ext_Close-006.ogg",
+      "audio/smg_fire_close/556_Ext_Close-007.ogg",
+      "audio/smg_fire_close/556_Ext_Close-008.ogg"
+    ],
+    "smg_fire_mid": [
+      "audio/smg_fire_mid/556_Ext_Med-001.ogg",
+      "audio/smg_fire_mid/556_Ext_Med-002.ogg",
+      "audio/smg_fire_mid/556_Ext_Med-003.ogg",
+      "audio/smg_fire_mid/556_Ext_Med-004.ogg",
+      "audio/smg_fire_mid/556_Ext_Med-005.ogg",
+      "audio/smg_fire_mid/556_Ext_Med-006.ogg",
+      "audio/smg_fire_mid/556_Ext_Med-007.ogg",
+      "audio/smg_fire_mid/556_Ext_Med-008.ogg"
+    ],
+    "smg_fire_far": [
+      "audio/smg_fire_far/556_Ext_Far-001.ogg",
+      "audio/smg_fire_far/556_Ext_Far-002.ogg",
+      "audio/smg_fire_far/556_Ext_Far-003.ogg",
+      "audio/smg_fire_far/556_Ext_Far-004.ogg",
+      "audio/smg_fire_far/556_Ext_Far-005.ogg",
+      "audio/smg_fire_far/556_Ext_Far-006.ogg",
+      "audio/smg_fire_far/556_Ext_Far-007.ogg",
+      "audio/smg_fire_far/556_Ext_Far-008.ogg"
+    ],
+    "smg_shell_drop": [
+      "audio/smg_shell_drop/556Concrete_shell_drop01.ogg",
+      "audio/smg_shell_drop/556Concrete_shell_drop02.ogg",
+      "audio/smg_shell_drop/556Concrete_shell_drop03.ogg",
+      "audio/smg_shell_drop/556Concrete_shell_drop04.ogg",
+      "audio/smg_shell_drop/556Concrete_shell_drop05.ogg"
+    ],
+    "reload_mag_out": [
+      "audio/reload_mag_out/Mp5_ReloadWetMagOut.ogg"
+    ],
+    "reload_mag_in": [
+      "audio/reload_mag_in/Mp5_ReloadWetMagIn.ogg"
+    ],
+    "reload_end": [
+      "audio/reload_end/Mp5_ReloadWetEnd.ogg"
+    ],
+    "weapon_draw": [
+      "audio/weapon_draw/MP5_Draw.ogg"
+    ],
+    "dry_fire": [
+      "audio/dry_fire/mp5_dryfire_01.ogg",
+      "audio/dry_fire/mp5_dryfire_02.ogg",
+      "audio/dry_fire/mp5_dryfire_03.ogg"
+    ]
+  },
+  "generatedAt": "2026-12-31T12:55:46.637Z"
+}

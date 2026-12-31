@@ -1,0 +1,35 @@
+# Normalise line endings so Windows checkouts and Linux CI agree.
+* text=auto eol=lf
+
+# Source and config
+*.ts text eol=lf
+*.tsx text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.obj text eol=lf
+*.mtl text eol=lf
+*.gltf text eol=lf
+
+# Binary assets: never normalise, never diff
+*.glb binary
+*.bin binary
+*.fbx binary
+*.blend binary
+*.blend1 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.hdr binary
+*.ogg binary
+*.mp3 binary
+*.wav binary
+*.pdf binary
+*.zip binary
