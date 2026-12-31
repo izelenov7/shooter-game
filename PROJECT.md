@@ -215,6 +215,9 @@ src/
 - 2026-12-31: боты на этапе 1 ходят по аналитическому полу (карта плоская, поднимаемой геометрии нет) - это осознанное упрощение, прыжки и высоты появятся вместе с анимированными моделями.
 - 2026-12-31: первый прогон GitHub Actions (run 52969286188). Job `build` зелёный целиком: Install, Typecheck, Unit tests, Build, Configure Pages, Upload artifact. Job `deploy` упал с аннотацией `Branch "master" is not allowed to deploy to github-pages due to environment protection rules` - подтвердилось известное ограничение: при Source = GitHub Actions окружение создаётся с пустым списком разрешённых веток. Лечится только в UI пользователем (см. раздел 11), кода не требует.
 - 2026-12-31: статус GitHub Actions проверяется без `gh` скриптом `tools/gh_actions.py <owner> <repo> [runs]` - он печатает run, все job'ы, шаги и аннотации провалов через REST API.
+- 2026-12-31: ИНЦИДЕНТ этапа 1. Игра не стартовала в браузере: `assetUrl()` склеивал `BASE_URL` с путём манифеста, а пути манифеста относительны `public/assets/`, поэтому запрос шёл на `/shooter-game/models/...` вместо `/shooter-game/assets/models/...`. Dev/preview-сервер отвечает на 404 index.html (SPA-фолбэк), GLTFLoader парсил HTML как JSON - `Unexpected token '<', "<!doctype "... is not valid JSON`. Починено в коммите 24a9cc2, добавлен регрессионный тест `src/world/manifest.test.ts` (сверяет каждый путь манифеста с диском и сегмент `assets/` в URL).
+- 2026-12-31: УРОК из инцидента. Моя smoke-проверка preview-сервера была ложно-зелёной, потому что URL я набирал руками, а не брал из кода. Отныне проверять раздачу ассетов только URL'ом, который строит приложение (см. тест `manifest.test.ts`), либо сверять content-type: битый путь отдаёт `200 text/html`, правильный - `model/gltf-binary` / `audio/ogg` / `image/jpeg`.
+- 2026-12-31: в devDependencies добавлен `@types/node`, в tsconfig `types: ["vite/client", "node"]` - тесты используют node:fs/node:path.
 
 ## 11. Как запускать и что проверять
 
