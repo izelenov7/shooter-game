@@ -33,8 +33,13 @@ export interface BuiltLevel {
   };
 }
 
+/**
+ * Manifest paths are relative to `public/assets/`, so the deployed URL needs the
+ * `assets/` segment between the base and the entry. Getting this wrong makes the dev
+ * server answer a 404 with index.html, which the GLTF loader then fails to parse as JSON.
+ */
 export function assetUrl(relative: string): string {
-  return `${import.meta.env.BASE_URL}${relative}`;
+  return `${import.meta.env.BASE_URL}assets/${relative}`;
 }
 
 const scratchPosition = new THREE.Vector3();
