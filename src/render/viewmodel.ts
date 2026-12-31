@@ -99,8 +99,10 @@ export class Viewmodel {
     this.gun.position.copy(this.baseOffset);
     this.gun.rotation.copy(this.baseRotation);
 
-    // Barrel length in gun-local space after normalisation.
-    this.localMuzzle.set(0, 0, -def.view.length / 2);
+    // The source model's barrel runs along +X from the buttstock, and `gun.rotation`
+    // turns +X into view-space -Z, so the muzzle stays on the model's own long axis
+    // here and the gun's matrix puts it in front of the camera.
+    this.localMuzzle.set(def.view.length / 2, 0, 0);
     this.flash.position.copy(this.localMuzzle);
     this.flash.scale.setScalar(0.32);
     this.gun.updateMatrixWorld(true);

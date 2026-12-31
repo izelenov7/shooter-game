@@ -105,7 +105,12 @@ export class Input {
   }
 
   requestLock(): void {
-    void this.target.requestPointerLock();
+    // Chrome rejects the promise when a lock is requested right after the user exited
+    // one with Esc, so the rejection is swallowed and the button can be clicked again.
+    const result = this.target.requestPointerLock() as unknown;
+    if (result instanceof Promise) {
+      result.catch(() => {});
+    }
   }
 
   isDown(action: Action): boolean {
