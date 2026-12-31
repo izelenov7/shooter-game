@@ -67,26 +67,29 @@
 | Линтер / форматтер | согласуется отдельно | вариант A: ESLint + Prettier, вариант B: Biome (один инструмент, быстрее) |
 | Деплой | GitHub Actions: `npm ci -> build -> upload-pages-artifact -> deploy-pages` | `base: '/shooter-game/'` в vite.config.ts |
 
-## 4. Инвентарь ассетов (проверено фактически 2026-12-31)
+## 4. Инвентарь ассетов (актуален после чистки 2026-12-31)
 
-Всего в `assets/`: 3063 файла, 1.48 ГБ. Файлов больше 95 МБ нет, но в git такой объём класть нельзя.
+В `assets/` после чистки: 2157 файлов, 513.7 МБ (было 3063 файла, 1.48 ГБ). Исходники в git не попадают: коммитится только отобранный набор в `public/assets/` (4 МБ, 97 файлов).
 
-| Пак | Состав | Формат / вес | Лицензия | Роль | Вердикт |
+| Пак | Состав | Формат / вес | Лицензия | Роль | Статус |
 |---|---|---|---|---|---|
-| `URBAN\URBAN` | Building Parts, Buildings Prebuild (flat_Lshape*, flat_square*, Hangar1), Bus stops, Cones & Barriers (Bollards/Concrete/Cones/Type2/Type3), Fences, Litter (Dumpsters/TrashCan/Trash), Pipes, Roads (Road type 1-4, Road sides, мосты/рампы/развязки), Traffic lights, Vents, Walls & Fences, textures (39 файлов) | 483 GLB + 483 FBX, GLB: 41 МБ, средний 86 КБ, текстуры вшиты в GLB | файла лицензии НЕТ; автор не определён (FBX собран Blender 4.3, нейминг и стиль - как у Quaternius) | основа карты этапа 1 | использовать, но лицензию подтвердить (см. раздел 9) |
-| `all_fences` | 8 типов заборов: brick_fence, drystone_wall, low_wooden_fence, metal_fence, plackard_wall, plaster_wall, white_picket_fence (+fancy), ворота | GLB/FBX/OBJ, 192 файла; textures дублирует URBAN | файла лицензии НЕТ | периметр карты, укрытия | дубликат `URBAN\Fences`; брать из URBAN |
-| `Downtown City MegaKit[Standard]` | Quaternius. `Exports\FBX (Unity)`, `Exports\FBX (Unreal Engine)`, `Exports\glTF (Godot)` (153 gltf + 153 bin), Textures (29 png + 3 HDR интерьерных «фейковых окон» по 5-6 МБ), 3 Preview jpg | glTF раздельный (gltf+bin), 306 FBX | CC0 1.0 (`License_Standard.txt`, Quaternius) | запасной/дополнительный набор городских зданий, модульные детали (Brick_Column, CornerColumn, Trim...) | подтверждённый CC0, можно свободно |
-| `Ultimate Gun Pack - July 2019` | Quaternius. 55 моделей: AssaultRifle_1..5, AssaultRifle2_1..4, Bullpup_1..3, Pistol_1..6, Revolver_1..5, Shotgun_1..4/SawedOff/ShortStock, SniperRifle_1..6, SubmachineGun_1..5 + аксессуары (Scope_1..3, Silencer_*, Bayonet, Bipod, Flashlight, Grip, Stock, Tripod) | FBX средний 34 КБ (1.9 МБ на все 55), OBJ + MTL. MTL содержит ТОЛЬКО цвета (Kd/Ks/Ns), текстур нет | CC0 1.0 (`License.txt`, Quaternius) | основной источник оружия: viewmodel и модель в мире/у ботов | лучший выбор по весу; OBJ+MTL грузится three.js напрямую, конвертация не обязательна |
-| `Classic Weapons Pack v1.7` | Stein Games. 15 стволов: 1911, 45-70, AK47, AKM, Bizon, Bullpup, Deagle, M14, M700, Mac10, MP5, MP7, Tec9, Vector + Bullet | `SKM_*.fbx` (Unreal-нейминг) + PBR-текстуры 2K-4K: albedo до 8 МБ, N/R/M/AO/RMAO; на один AK47 около 35 МБ | CC0 1.0 (`license.txt`, Stein Games) | «взрослые» детальные модели оружия, имена совпадают с Cross Fire (AK47, MP5, Deagle, M700) | CC0, но для браузера тяжёлый: нужен даунскейл текстур до 1024/512 и конвертация в GLB. Отложенный вариант |
-| `RetroWeaponsPack` | FP_Arms (полный набор FBX-анимаций для 4 классов: Pistol_01, Rifle_01, Shotgun_01, SMG_01; Cycles: Breathing/Walk/Run/Walk_Aiming/Walk_Crouching; OneTime: Fire/Fire_Aiming/Reload/Interact; Poses: BasePose/AimPose; Transitions: Draw/Hide/AimStart/AimEnd), Guns (4 ствола + Projectiles), FX (MuzzleFlash.png, LowRes_Noise.png, Smoke_Mesh.fbx, Wallhit_Debris.fbx) | 129 файлов, 765 МБ; FBX-анимации рук по 10-62 МБ каждый (внутри, судя по всему, вшитые медиа); текстуры маленькие (FPS_Arms_Albedo.png 11 КБ) | только `Readme.pdf`, текст не извлекается (нет pdftotext), автор не определён | теоретически - идеальный источник FP-рук с анимациями | НЕ использовать на этапе 1: 765 МБ FBX не сконвертировать без Blender + лицензия неизвестна |
-| `Low Poly Characters` | Floreswa. 9 персонажей: male01_1..3, male02_1..3, male03_1..3 + glasses01/02 + sofa | FBX, по 157-167 КБ. Проверено бинарно: Skin=1, Cluster=27, LimbNode есть (риг есть), AnimationStack/AnimationLayer/AnimationCurve = 0 (анимаций НЕТ) | коммерция разрешена, но запрещены изменение, распространение и сублицензирование (`license.txt`) | гражданские персонажи | для ботов шутера не подходит: нет анимаций, нет солдат, запрещена модификация |
-| `psx-first-person-arms-free-game-assets` | `arms_rig.glb`: 1 mesh, 52 кости, 1 скин, 18 анимаций: finger_gun_broken/fire/fix/idle, grab.L/R, guard_draw/idle, jab.L/R, knife_draw/hit_01/hit_02/idle, push.L/R, relax, rest. Текстуры: arms_01.png, arms_gloves_01.png, arms_uv.png. Плюс `Old Versions\PSX_First_Person_Arms_Free (2024)` | GLB готовый, лёгкий | файла лицензии НЕТ (пак называется «free», источник - itch.io, автор не определён) | FP-руки | кандидат, но нет анимаций удержания винтовки/перезарядки (ближний бой и «пальцевой пистолет»). Лицензию подтвердить |
-| `audio\audio\ogg` | 806 ogg, 15.5 МБ, 22 набора: 1911, 300, 357, 45, 556, 762, 9mm, ak102, ak47, fal, g36c, Glock, HK416, m14, m16, M9, makarov, Mp5, MPX, UMP, ump45, USP. Слои: fire_cl/mid/far, tail_cl/mid/far, mech, fire_dry, fire_sup_* (глушитель), ExteriorReflectionLayer01..03, InteriorReverb | ogg, 15.5 МБ суммарно | файла лицензии НЕТ; нейминг (ExteriorReflectionLayer, InteriorReverb, fire_cl/mid/far + tail) характерен для выгрузки звуков из коммерческой игры | звуки выстрелов | по звуку выстрела - лучший доступный материал. Риск по правам высокий, для релиза подтвердить или заменить |
-| `BlockoutAssets` | `BasicBlockoutMeshes.fbx` | 1 файл | неизвестна | greybox-блоки | для прототипа геометрии |
+| `URBAN\URBAN` | Building Parts, Buildings Prebuild (flat_square*, Hangar1), Bus stops, Cones & Barriers (Bollards/Concrete Barriers/Cones), Fences, Litter (Dumpsters/TrashCan/Trash), Pipes, Roads (Road type 1-4, Road sides, мосты/рампы/развязки), Traffic lights, Vents, Walls & Fences, textures (39 файлов) | 483 GLB + 483 FBX, GLB 41 МБ, средний 86 КБ, текстуры вшиты в GLB | файла лицензии НЕТ; автор не определён (FBX собран Blender 4.3, нейминг и стиль - как у Quaternius). Пользователь одобрил использование 2026-12-31, источник уточнит позже | основа карты `crossroad` | ИСПОЛЬЗУЕТСЯ |
+| `Ultimate Gun Pack - July 2019` | Quaternius. 55 моделей: AssaultRifle_1..5, AssaultRifle2_1..4, Bullpup_1..3, Pistol_1..6, Revolver_1..5, Shotgun_1..4/SawedOff/ShortStock, SniperRifle_1..6, SubmachineGun_1..5 + аксессуары (Scope, Silencer, Bayonet, Bipod, Flashlight, Grip, Stock, Tripod) | FBX средний 34 КБ, OBJ + MTL только с цветами (текстур нет) | CC0 1.0 (`License.txt`, Quaternius) | `weapon_rifle` (AK у игрока) и `weapon_smg` (MP5 у ботов), конвертируются в GLB конвейером | ИСПОЛЬЗУЕТСЯ |
+| `audio\audio\ogg` | 806 ogg, 22 набора: 1911, 300, 357, 45, 556, 762, 9mm, ak102, ak47, fal, g36c, Glock, HK416, m14, m16, M9, makarov, Mp5, MPX, UMP, ump45, USP. Слои fire_cl/mid/far, tail_cl/mid/far, mech, fire_dry, suppressed, ExteriorReflectionLayer, InteriorReverb, shell_drop по поверхностям | ogg, 15.5 МБ | файла лицензии НЕТ; нейминг характерен для выгрузки звуков из коммерческой игры. Пользователь одобрил использование 2026-12-31, для релиза подтвердить или заменить | выстрелы игрока (762) и ботов (556), перезарядка и гильзы | ИСПОЛЬЗУЕТСЯ |
+| `Classic Weapons Pack v1.7` | Stein Games. 15 стволов: 1911, 45-70, AK47, AKM, Bizon, Bullpup, Deagle, M14, M700, Mac10, MP5, MP7, Tec9, Vector + Bullet | `SKM_*.fbx` + PBR-текстуры 2K-4K (albedo до 8 МБ, N/R/M/AO/RMAO), на AK47 около 35 МБ | CC0 1.0 (`license.txt`, Stein Games) | узнаваемые стволы с текстурами под Cross Fire | ЗАПЛАНИРОВАН на этап 2: нужен даунскейл текстур до 1024/512 и конвертация FBX -> GLB |
+
+Удалено 2026-12-31 по прямому запросу пользователя («удали все ненужные ассеты, которые не используешь и не планируешь»). Освобождено около 966 МБ. Всё удаляемое при необходимости скачивается заново с исходных сайтов:
+
+- `RetroWeaponsPack` (730 МБ) - лицензия неизвестна (Readme.pdf не читается), FBX-анимации рук по 10-62 МБ не конвертируются без Blender.
+- `Downtown City MegaKit[Standard]` (242 МБ, CC0 Quaternius) - дублирует назначение URBAN; скачивается с quaternius.com.
+- `all_fences` (16 МБ) - дубликат `URBAN\Fences` и `URBAN\Walls & Fences`.
+- `psx-first-person-arms-free-game-assets` (15 МБ) - 18 анимаций, но все для ближнего боя и «пальцевого пистолета», удержания винтовки нет; лицензия не подтверждена.
+- `Low Poly Characters` (1.5 МБ) - риг есть, анимаций нет (проверено бинарно), лицензия запрещает модификацию.
+- `BlockoutAssets` (1 файл) - greybox-блоки, не нужны.
 
 Дополнительно проверено:
-- `.HDR` в проекте только три, все из Downtown City MegaKit и это интерьерные текстуры «фейковых окон», не skybox. Неба в ассетах нет.
-- UI/HUD-ассетов (иконки, прицелы, шрифты) в `assets/` нет вообще.
+- Неба в ассетах нет: три .HDR были интерьерными текстурами «фейковых окон» удалённого Downtown City MegaKit. Небо рисуется процедурно.
+- UI/HUD-ассетов (иконки, прицелы, шрифты) в `assets/` нет вообще; прицел и вспышка генерируются кодом.
 
 ## 5. Пробелы в ассетах (что придётся добыть)
 
@@ -220,6 +223,8 @@ src/
 - 2026-12-31: в devDependencies добавлен `@types/node`, в tsconfig `types: ["vite/client", "node"]` - тесты используют node:fs/node:path.
 - 2026-12-31: ЗАМЕРЦАНИЕ ЗЕМЛИ (z-fighting) из первого ручного теста. Причина - раскладка дорог: плитки 16x16 лежали и по X, и по Z, и junction в центре, из-за чего центральный квадрат 16x16 м и углы тротуаров были покрыты несколькими совпадающими по высоте плитками. Карта перестыкована на 80x80 м: junction + рукава по 16 м без перекрытий; тротуарные полосы и колонны стыкуются впритык, а четыре угловых квадрата, где они неизбежно пересекаются, разведены по высоте на 1 см (копланарность и есть мерцание, 1 см не виден). Добавлен регрессионный тест «has no coplanar ground tiles». Забор и ворота двора SW с карты сняты как источник риска раскладки.
 - 2026-12-31: ОРУЖИЕ НА УРОВНЕ ГОЛОВЫ из первого ручного теста. Причина - viewmodel центрировал модель по bounding box, а у АК магазин тянет центр бокса вниз, поэтому ось ствола оказывалась почти на линии прицела. Теперь `computeBoreAxis()` считает центроид вершин передней четверти модели (ствол и мушка) и ставит на целевой офсет ОСЬ СТВОЛА, а не центр бокса; офсет цели - 24 см ниже глаза и 20 см правее. Покрыто юнит-тестом на синтетической винтовке.
+- 2026-12-31: ЧИСТКА АССЕТОВ по прямому запросу пользователя. Удалены `RetroWeaponsPack`, `Downtown City MegaKit[Standard]`, `all_fences`, `psx-first-person-arms-free-game-assets`, `Low Poly Characters`, `BlockoutAssets` - около 966 МБ; ни один не использовался и не запланирован. Оставлены `URBAN`, `Ultimate Gun Pack`, `audio` (используются) и `Classic Weapons Pack` (CC0, запланирован на этап 2 как источник узнаваемых стволов с текстурами). После чистки prepare_assets, 67/67 тестов и сборка зелёные.
+- 2026-12-31: второй ручной тест пользователя - «все работает». Этап 1 принят, переход к этапу 2 возможен после согласия пользователя.
 
 ## 11. Как запускать и что проверять
 
@@ -230,7 +235,7 @@ src/
 | `npm run dev` | dev-сервер Vite, открывать `http://localhost:5173/shooter-game/` |
 | `npm run build` | typecheck + production-сборка в `dist/` |
 | `npm run preview` | раздача собранного `dist/` (проверка перед деплоем) |
-| `npm test` | 59 unit-тестов (урон, ray-capsule, оружие, навграф, раскладка карты, hitscan) |
+| `npm test` | 67 unit-тестов (урон, ray-capsule, оружие, навграф, раскладка карты, hitscan, ось ствола, пути манифеста) |
 | `npm run typecheck` | только `tsc --noEmit` |
 | `npm run assets:prepare` | пересобрать `public/assets/` и `src/assets/manifest.json` из `assets/` |
 
