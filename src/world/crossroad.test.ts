@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import manifestJson from '../assets/manifest.json';
+import { footprint, rectsOverlap } from './footprint.js';
 import { crossroad } from './levels/crossroad.js';
 import { modelBounds, parseManifest } from './manifest.js';
 import { buildNavGraph, findPath, nearestNode } from './nav.js';
@@ -25,11 +26,29 @@ describe('crossroad level', () => {
     expect(errors).toEqual([]);
   });
 
+  it('has no coplanar ground tiles, which would z-fight', () => {
+    const grounds = crossroad.placements.filter((p) => (p.category ?? 'solid') === 'ground');
+    const overlaps: string[] = [];
+    for (let i = 0; i < grounds.length; i += 1) {
+      for (let j = i + 1; j < grounds.length; j += 1) {
+        const a = grounds[i];
+        const b = grounds[j];
+        if ((a.y ?? 0) !== (b.y ?? 0)) continue;
+        const ra = footprint(bounds[a.model]!, a.x, a.z, a.rotY ?? 0);
+        const rb = footprint(bounds[b.model]!, b.x, b.z, b.rotY ?? 0);
+        if (rectsOverlap(ra, rb)) {
+          overlaps.push(`${a.model}@(${a.x},${a.z}) vs ${b.model}@(${b.x},${b.z})`);
+        }
+      }
+    }
+    expect(overlaps).toEqual([]);
+  });
+
   it('keeps every spawn inside the map and clear of geometry', () => {
     const spawns = [...crossroad.playerSpawns, ...crossroad.botSpawns];
     for (const spawn of spawns) {
-      expect(Math.abs(spawn.x)).toBeLessThanOrEqual(34);
-      expect(Math.abs(spawn.z)).toBeLessThanOrEqual(34);
+      expect(Math.abs(spawn.x)).toBeLessThanOrEqual(crossroad.bounds.maxX);
+      expect(Math.abs(spawn.z)).toBeLessThanOrEqual(crossroad.bounds.maxZ);
     }
   });
 

@@ -18,6 +18,37 @@ const BOB_AMOUNT = 0.013;
 const BOB_FREQUENCY = 9;
 
 /**
+ * Centroid of the front quarter of a model's vertices, in bbox-centred space.
+ * For a gun that region is the barrel and front sight, so its Y/Z is the bore axis.
+ */
+export function computeBoreAxis(
+  root: THREE.Object3D,
+  recenter: THREE.Matrix4,
+  bounds: ModelBounds,
+): THREE.Vector3 {
+  const cut = bounds.max[0] - bounds.size[0] * 0.25;
+  const sum = new THREE.Vector3();
+  const vertex = new THREE.Vector3();
+  let count = 0;
+
+  root.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (!mesh.isMesh || !mesh.geometry) return;
+    const attr = mesh.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
+    if (!attr) return;
+    for (let i = 0; i < attr.count; i += 1) {
+      vertex.fromBufferAttribute(attr, i).applyMatrix4(mesh.matrixWorld);
+      if (vertex.x < cut) continue;
+      vertex.applyMatrix4(recenter);
+      sum.add(vertex);
+      count += 1;
+    }
+  });
+
+  return count === 0 ? sum : sum.divideScalar(count);
+}
+
+/**
  * First-person weapon, drawn in its own scene so it never clips into level geometry.
  *
  * The source model is normalised to its bounding box centre and scaled so the barrel is
@@ -94,15 +125,21 @@ export class Viewmodel {
     this.content.scale.setScalar(scale);
     this.content.updateMatrixWorld(true);
 
-    this.baseOffset.set(def.view.offset[0], def.view.offset[1], def.view.offset[2]);
+    // The bore axis, not the bbox centre, is what must sit at the view offset: on a
+    // rifle the magazine drags the bbox centre well below the barrel, which made the
+    // gun appear held at head height.
+    const bore = bounds ? computeBoreAxis(root, recenter, bounds) : new THREE.Vector3();
+    this.gun.position.set(
+      def.view.offset[0] - bore.x * scale,
+      def.view.offset[1] - bore.y * scale,
+      def.view.offset[2] - bore.z * scale,
+    );
+    this.baseOffset.copy(this.gun.position);
     this.baseRotation.set(def.view.rotation[0], def.view.rotation[1], def.view.rotation[2]);
-    this.gun.position.copy(this.baseOffset);
     this.gun.rotation.copy(this.baseRotation);
 
-    // The source model's barrel runs along +X from the buttstock, and `gun.rotation`
-    // turns +X into view-space -Z, so the muzzle stays on the model's own long axis
-    // here and the gun's matrix puts it in front of the camera.
-    this.localMuzzle.set(def.view.length / 2, 0, 0);
+    // Muzzle in gun-local space: half the barrel length ahead, on the bore axis.
+    this.localMuzzle.set(def.view.length / 2, bore.y * scale, bore.z * scale);
     this.flash.position.copy(this.localMuzzle);
     this.flash.scale.setScalar(0.32);
     this.gun.updateMatrixWorld(true);

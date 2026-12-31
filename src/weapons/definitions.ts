@@ -73,7 +73,8 @@ export const RIFLE: WeaponDef = {
   },
   view: {
     length: 0.95,
-    offset: [0.18, -0.19, -0.5],
+    // Target for the bore axis in view space: 24 cm below the eye, 20 cm to the right.
+    offset: [0.2, -0.24, -0.52],
     rotation: [0, Math.PI / 2, -0.05],
   },
 };
@@ -106,7 +107,7 @@ export const SMG: WeaponDef = {
   },
   view: {
     length: 0.78,
-    offset: [0.17, -0.18, -0.44],
+    offset: [0.2, -0.24, -0.5],
     rotation: [0, Math.PI / 2, -0.04],
   },
 };

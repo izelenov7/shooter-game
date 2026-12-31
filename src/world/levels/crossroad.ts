@@ -2,13 +2,19 @@ import type { LevelDef, Placement } from '../types.js';
 
 const HALF_PI = Math.PI / 2;
 
-const MAP_HALF = 34;
+const MAP_HALF = 40;
 /** Outer face of the perimeter wall lands exactly on the map bound. */
 const WALL_LINE = MAP_HALF - 0.15;
 /** Road and sidewalk tiles are 0.32 m thick; sinking them keeps their top on the floor at y = 0. */
 const TILE_SINK = -0.32;
-/** 17 four-metre segments span the full 68 m side. */
-const PERIMETER_SPAN = 17;
+/**
+ * Where the two sidewalk bands cross at the junction corners they cannot tile exactly
+ * with the available 16/8/3 m pieces, so the columns sit 1 cm under the rows: coplanar
+ * surfaces z-fight, a 1 cm step is invisible.
+ */
+const COLUMN_SINK = TILE_SINK - 0.01;
+/** 20 four-metre segments span the full 80 m side. */
+const PERIMETER_SPAN = 20;
 
 const placements: Placement[] = [];
 
@@ -18,35 +24,26 @@ function place(model: string, x: number, z: number, extra: Partial<Placement> = 
 
 // --- Streets: a cross with a junction in the middle -------------------------------
 // `road_straight` runs along Z at rotY = 0 (verified from its curb geometry), so the
-// east-west street needs a quarter turn and the north-south one does not.
-for (const x of [-24, -8, 8, 24]) {
-  place('road_straight', x, 0, { y: TILE_SINK, rotY: HALF_PI, category: 'ground' });
-}
+// east-west arms need a quarter turn. Arms tile 8..40 m on each side with no overlap.
 place('road_junction', 0, 0, { y: TILE_SINK, category: 'ground' });
-for (const z of [-24, -8, 8, 24]) {
-  place('road_straight', 0, z, { y: TILE_SINK, category: 'ground' });
+for (const t of [-32, -16, 16, 32]) {
+  place('road_straight', t, 0, { y: TILE_SINK, rotY: HALF_PI, category: 'ground' });
+  place('road_straight', 0, t, { y: TILE_SINK, category: 'ground' });
 }
 
 // --- Sidewalks framing both streets ------------------------------------------------
-for (const x of [-24, -8, 8, 24]) {
+for (const t of [-32, -16, 16, 32]) {
   for (const z of [-9.5, 9.5]) {
-    place('sidewalk_full', x, z, { y: TILE_SINK, rotY: HALF_PI, category: 'ground' });
+    place('sidewalk_full', t, z, { y: TILE_SINK, rotY: HALF_PI, category: 'ground' });
   }
-}
-for (const z of [-24, -8, 8, 24]) {
   for (const x of [-9.5, 9.5]) {
-    place('sidewalk_full', x, z, { y: TILE_SINK, category: 'ground' });
-  }
-}
-for (const x of [-9.5, 9.5]) {
-  for (const z of [-9.5, 9.5]) {
-    place('sidewalk_corner', x, z, { y: TILE_SINK, category: 'ground' });
+    place('sidewalk_full', x, t, { y: COLUMN_SINK, category: 'ground' });
   }
 }
 
 // --- Perimeter: brick wall all around, corners interpenetrate on purpose ----------
 for (let i = 0; i < PERIMETER_SPAN; i += 1) {
-  const t = -32 + i * 4;
+  const t = -38 + i * 4;
   place('wall_brick_4m', t, -WALL_LINE, { category: 'solid', allowOverlap: true });
   place('wall_brick_4m', t, WALL_LINE, { category: 'solid', allowOverlap: true });
   place('wall_brick_4m', -WALL_LINE, t, { rotY: HALF_PI, category: 'solid', allowOverlap: true });
@@ -54,10 +51,10 @@ for (let i = 0; i < PERIMETER_SPAN; i += 1) {
 }
 
 // --- City blocks in three corners, depot yard in the fourth ------------------------
-place('bldg_square_brick', 25, -25, { category: 'solid' });
-place('bldg_square_brick_alt', -25, -25, { category: 'solid' });
-place('bldg_square_concrete', 25, 25, { category: 'solid' });
-place('bldg_hangar', -26, 26, { category: 'solid' });
+place('bldg_square_brick', 26, -26, { category: 'solid' });
+place('bldg_square_brick_alt', -26, -26, { category: 'solid' });
+place('bldg_square_concrete', 26, 26, { category: 'solid' });
+place('bldg_hangar', -27, 27, { category: 'solid' });
 
 // L-shaped yard wall south-west, between the hangar and the crossroad.
 for (const x of [-17, -13]) {
@@ -66,8 +63,6 @@ for (const x of [-17, -13]) {
 for (const z of [16, 20]) {
   place('wall_brick_4m', -19, z, { rotY: HALF_PI, category: 'solid', allowOverlap: true });
 }
-place('fence_metal', -15, 20, { rotY: HALF_PI, category: 'solid' });
-place('fence_metal_gate', -15, 17, { rotY: HALF_PI, category: 'solid' });
 
 // --- Cover on the streets ----------------------------------------------------------
 for (const [x, z] of [
@@ -92,8 +87,8 @@ place('prop_dumpster_blue', 28, -13, { category: 'prop' });
 place('prop_dumpster_red', -28, 13, { category: 'prop' });
 place('prop_dumpster', -14.5, 25, { rotY: HALF_PI, category: 'prop' });
 
-place('prop_busstop', 24, 9.5, { category: 'prop' });
-place('prop_busstop', -24, -9.5, { rotY: Math.PI, category: 'prop' });
+place('prop_busstop', 26, 9.5, { category: 'prop' });
+place('prop_busstop', -26, -9.5, { rotY: Math.PI, category: 'prop' });
 
 for (const [x, z] of [
   [11, -20],
@@ -140,14 +135,14 @@ export const crossroad: LevelDef = {
   ground: { texture: 'ground_concrete', size: MAP_HALF * 2 + 12, y: -0.02 },
   placements,
   playerSpawns: [
-    { x: 0, y: 0, z: 28 },
-    { x: 8, y: 0, z: 26 },
-    { x: -8, y: 0, z: 26 },
+    { x: 0, y: 0, z: 34 },
+    { x: 4, y: 0, z: 32 },
+    { x: -4, y: 0, z: 32 },
   ],
   botSpawns: [
-    { x: 0, y: 0, z: -28 },
-    { x: -24, y: 0, z: 0 },
-    { x: 24, y: 0, z: 0 },
+    { x: 0, y: 0, z: -34 },
+    { x: -30, y: 0, z: 0 },
+    { x: 30, y: 0, z: 0 },
   ],
   nav: { spacing: 6, maxEdge: 9, clearance: 0.9 },
 };
